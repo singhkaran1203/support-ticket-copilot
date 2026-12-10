@@ -7,11 +7,22 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from copilot.core import load_articles
-from copilot.mcp_client import _payload
+from copilot.mcp_client import _payload, _server_env
 
 
 @unittest.skipIf(importlib.util.find_spec("mcp") is None, "Install requirements.txt")
 class MCPTests(unittest.TestCase):
+    def test_mcp_subprocess_receives_only_embedding_settings(self):
+        with patch.dict("os.environ", {
+            "GEMINI_API_KEY": "test-key",
+            "GEMINI_EMBED_MODEL": "test-embedding-model",
+            "UNRELATED_SECRET": "do-not-forward",
+        }, clear=True):
+            self.assertEqual(_server_env(), {
+                "GEMINI_API_KEY": "test-key",
+                "GEMINI_EMBED_MODEL": "test-embedding-model",
+            })
+
     def test_tool_discovery_and_article_lookup(self):
         from mcp import Client
         from copilot.mcp_server import mcp

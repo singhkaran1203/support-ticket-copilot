@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 from typing import Dict, List
 
@@ -11,6 +12,12 @@ from .core import Article, ROOT
 
 class MCPKnowledgeError(RuntimeError):
     """A knowledge-base MCP connection or tool error."""
+
+
+def _server_env() -> dict[str, str]:
+    """Forward only the hosted embedding settings needed by the MCP subprocess."""
+    names = ("GEMINI_API_KEY", "GEMINI_EMBED_MODEL")
+    return {name: os.environ[name] for name in names if name in os.environ}
 
 
 def _payload(result, tool: str) -> dict:
@@ -33,6 +40,7 @@ class MCPKnowledgeSearch:
 
         server = StdioServerParameters(
             command=sys.executable, args=[str(ROOT / "mcp_server.py")],
+            env=_server_env(),
         )
         try:
             async with Client(server, read_timeout_seconds=60) as client:
