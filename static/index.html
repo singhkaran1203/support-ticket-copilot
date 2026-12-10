@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b31">
+  <title>NexaDesk · Support Ticket Copilot</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NexaDesk home"><span class="brand-mark">N</span><span>NexaDesk <b>Lab</b></span></a>
+      <span class="topbar-note">AI engineering portfolio project</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> HUMAN-IN-THE-LOOP SUPPORT</div>
+        <h1>Give every ticket a<br><em>better first look.</em></h1>
+        <p>Classify a customer request, find the most relevant help articles, and prepare a grounded reply for a support agent to review.</p>
+        <div class="hero-stats"><span><strong>12</strong> knowledge articles</span><span><strong>6</strong> support topics</span><span><strong>28</strong> evaluation tickets</span></div>
+      </section>
+
+      <div class="workspace">
+        <section class="composer card" aria-labelledby="compose-title">
+          <div class="card-heading"><div><span class="step-label">01 / INPUT</span><h2 id="compose-title">Incoming ticket</h2></div><span class="round-icon" aria-hidden="true">✉</span></div>
+          <form id="ticket-form">
+            <label for="ticket">Customer message</label>
+            <textarea id="ticket" name="ticket" maxlength="5000" minlength="12" required placeholder="Example: Our Slack channel stopped receiving project updates after we reconnected the integration..."></textarea>
+            <div class="field-footer"><span>Use a fictional ticket or one of the examples below.</span><span id="char-count">0 / 5000</span></div>
+
+            <p class="hosted-note">Gemini analyzes the ticket, and MCP retrieves relevant guidance. Use fictional tickets while learning.</p>
+
+            <button class="primary-button" id="analyze-button" type="submit"><span>Analyze ticket</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="samples"><span class="samples-label">TRY AN EXAMPLE</span><div class="sample-list"><button type="button" data-sample="slack">Slack connection</button><button type="button" data-sample="billing">Failed payment</button><button type="button" data-sample="export">Missing export rows</button></div></div>
+        </section>
+
+        <section class="output card" aria-labelledby="output-title">
+          <div class="card-heading"><div><span class="step-label">02 / REVIEW</span><h2 id="output-title">Copilot analysis</h2></div><span class="round-icon" aria-hidden="true">✦</span></div>
+          <div id="empty-state" class="empty-state"><div class="empty-symbol" aria-hidden="true">↗</div><h3>Ready when you are</h3><p>Paste a support ticket and the classification, relevant articles, and reply draft will appear here.</p></div>
+          <div id="loading-state" class="loading-state hidden" role="status" aria-live="polite"><div class="spinner"></div><p>Analyzing the ticket…</p></div>
+          <div id="error-state" class="error-state hidden" role="alert"></div>
+          <div id="results" class="results hidden" aria-live="polite">
+            <div class="result-block"><div class="result-title"><span>Suggested category</span><span id="method-classification" class="method-tag"></span></div><div id="category" class="category-pill"></div><p id="reason" class="reason"></p></div>
+            <div class="result-block"><div class="result-title"><span>Relevant articles</span><span id="method-retrieval" class="method-tag"></span></div><div id="articles" class="article-list"></div></div>
+            <div class="result-block"><div class="result-title"><span>Reply draft</span><button id="copy-button" class="text-button" type="button">Copy reply</button></div><label class="sr-only" for="draft">Editable reply draft</label><textarea id="draft" class="draft" maxlength="4000"></textarea><p class="review-note">Edit the reply and check its sources before using it.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="process-strip" aria-label="How the app works"><div><span>01</span><strong>Understand</strong><small>Classify the request</small></div><div><span>02</span><strong>Retrieve</strong><small>Find relevant guidance</small></div><div><span>03</span><strong>Draft</strong><small>Use cited sources</small></div><div><span>04</span><strong>Review</strong><small>Keep a person in control</small></div></section>
+    </main>
+    <footer>Built as a learning project · NexaDesk is fictional · Replies require human review</footer>
+  </div>
+</body>
+</html>

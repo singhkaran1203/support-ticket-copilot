@@ -1,0 +1,134 @@
+[
+  {
+    "id": "KB-101",
+    "category": "Account access",
+    "title": "Reset a forgotten password",
+    "summary": "Customers can request a password reset from the sign-in page.",
+    "steps": [
+      "Select Forgot password on the NexaDesk sign-in page.",
+      "Enter the email address used for the account and open the reset email.",
+      "The link expires after 30 minutes; request a new one if it has expired."
+    ]
+  },
+  {
+    "id": "KB-102",
+    "category": "Account access",
+    "title": "Troubleshoot two-factor authentication",
+    "summary": "An account owner can use a saved recovery code when the authenticator is unavailable.",
+    "steps": [
+      "Check that the phone clock is set to automatic time before trying a new authenticator code.",
+      "If the phone is unavailable, select Use a recovery code on the sign-in screen.",
+      "If no recovery code is available, contact the account administrator to start identity verification. Support cannot bypass two-factor authentication."
+    ]
+  },
+  {
+    "id": "KB-201",
+    "category": "Billing",
+    "title": "Find and download an invoice",
+    "summary": "Workspace owners can download invoices from Billing history.",
+    "steps": [
+      "Open Settings, then Billing, then Billing history.",
+      "Choose the billing period and select Download invoice.",
+      "If Billing is not visible, ask a workspace owner to download the invoice."
+    ]
+  },
+  {
+    "id": "KB-202",
+    "category": "Billing",
+    "title": "Update a payment method after a failed charge",
+    "summary": "A workspace owner can replace a declined card and retry an open payment.",
+    "steps": [
+      "Open Settings, then Billing, then Payment methods.",
+      "Add a new card and make it the default payment method.",
+      "Return to Billing history and select Retry payment if an unpaid invoice is shown."
+    ]
+  },
+  {
+    "id": "KB-301",
+    "category": "Integrations",
+    "title": "Reconnect the Slack integration",
+    "summary": "Reconnect Slack when NexaDesk updates stop appearing in a channel.",
+    "steps": [
+      "A workspace admin opens Settings, then Integrations, then Slack.",
+      "Select Reconnect and approve the requested permissions in Slack.",
+      "Choose the destination channel again and send a test notification."
+    ]
+  },
+  {
+    "id": "KB-302",
+    "category": "Integrations",
+    "title": "Repair a GitHub connection",
+    "summary": "Repository sync requires the NexaDesk GitHub app to retain access to that repository.",
+    "steps": [
+      "Open Settings, then Integrations, then GitHub and check the connection status.",
+      "In GitHub, verify that the NexaDesk app has access to the affected repository.",
+      "Select Sync now in NexaDesk and note any error shown if the sync still fails."
+    ]
+  },
+  {
+    "id": "KB-401",
+    "category": "Notifications",
+    "title": "Enable email notifications",
+    "summary": "Members can control their own email notification settings.",
+    "steps": [
+      "Open Profile, then Notification preferences.",
+      "Enable email for the event type you want and save the settings.",
+      "Check the spam folder and allow messages from notifications@nexadesk.example if mail is still missing."
+    ]
+  },
+  {
+    "id": "KB-402",
+    "category": "Notifications",
+    "title": "Control noisy task reminders",
+    "summary": "Members can reduce task reminder frequency or mute a specific task.",
+    "steps": [
+      "Open Profile, then Notification preferences, then Task reminders.",
+      "Choose Daily digest or turn reminders off.",
+      "To mute one task only, open the task menu and select Mute notifications."
+    ]
+  },
+  {
+    "id": "KB-501",
+    "category": "Performance",
+    "title": "Troubleshoot a slow workspace",
+    "summary": "Collect a few details before escalating a slow-loading workspace.",
+    "steps": [
+      "Try the workspace in a private browser window and note whether the delay persists.",
+      "Record the affected page, approximate time, browser, and workspace name.",
+      "If the page remains slow, send those details to support for investigation."
+    ]
+  },
+  {
+    "id": "KB-502",
+    "category": "Performance",
+    "title": "Recover from a blank or frozen dashboard",
+    "summary": "A frozen dashboard may be a browser issue or an active service incident.",
+    "steps": [
+      "Reload the page once, then try a private browser window.",
+      "Check the NexaDesk status page for a current incident.",
+      "If the problem continues, capture the time, browser version, and a screenshot for support."
+    ]
+  },
+  {
+    "id": "KB-601",
+    "category": "Data export",
+    "title": "Export tasks to CSV",
+    "summary": "Workspace admins can export task data as a CSV file.",
+    "steps": [
+      "Open Settings, then Data export.",
+      "Choose Tasks, set the date range, and select Create export.",
+      "When the export is ready, download the CSV from the same page."
+    ]
+  },
+  {
+    "id": "KB-602",
+    "category": "Data export",
+    "title": "Fix an incomplete export",
+    "summary": "Export filters and date ranges can explain missing rows.",
+    "steps": [
+      "Confirm the export date range covers the missing records.",
+      "Clear project and status filters, then create a new export.",
+      "If rows are still missing, send the export ID and an example record ID to support."
+    ]
+  }
+]
