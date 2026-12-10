@@ -37,9 +37,9 @@ Browser ticket
   → Citation check → agent edits and copies the reply
 ```
 
-The MCP server starts as a local subprocess for each analysis. It reads `data/articles.json` and uses `.cache/chroma` for article vectors. Article embeddings are reused until the article text or embedding model changes; each new ticket needs a query embedding. The MCP tools are read-only and can also be launched by another MCP client with `.venv-mcp/bin/python mcp_server.py`.
+The MCP server starts as a local subprocess for each analysis. It reads `data/articles.json` and uses `.cache/chroma` for article vectors. Missing article embeddings are generated in one API request, then reused until the article text or embedding model changes; each new ticket needs a query embedding. The MCP tools are read-only and can also be launched by another MCP client with `.venv-mcp/bin/python mcp_server.py`.
 
-The app never sends a reply to a customer. It does not store submitted tickets or edited replies. Temporary Gemini HTTP 500/502/503/504 errors are retried up to three attempts; quota and key errors return immediately.
+The app never sends a reply to a customer. It does not store submitted tickets or edited replies. Temporary Gemini HTTP 500/502/503/504 errors are retried up to three attempts; quota and key errors return immediately. The public API accepts JSON only and has an in-process limit of 30 analyses per hour, configurable with `COPILOT_MAX_REQUESTS_PER_HOUR`.
 
 ## Evaluate
 
@@ -69,12 +69,19 @@ Remove `--limit` to run all 28 cases. The metrics and manual review guidance are
 | `copilot/mcp_server.py` | Read-only MCP tools |
 | `copilot/mcp_client.py` | App-side MCP client |
 | `copilot/service.py` | Classification, retrieval, drafting, and citation checks |
-| `copilot/server.py` | Local HTTP API and static-file server |
+| `copilot/server.py` | ASGI API, static files, and request limit |
 | `copilot/evaluate.py` | Evaluation command |
 | `static/` | Browser interface |
+| `render.yaml` | Render Free web service configuration |
 
-## Before public deployment
+## Deploy on Render
 
-The bundled HTTP server is for local development. A public deployment needs a production server, secret management for `GEMINI_API_KEY`, request limits, and a decision about persisting the Chroma cache. Keep real customer data out of this learning project until data handling and access controls are designed.
+The repository includes a [Render Blueprint](https://render.com/docs/infrastructure-as-code) for a Free web service. After pushing this version to GitHub:
+
+1. In Render, choose **New → Blueprint** and connect `singhkaran1203/support-ticket-copilot`.
+2. Review the proposed Free service and enter `GEMINI_API_KEY` when Render prompts for the secret. Never put the key in GitHub or `render.yaml`.
+3. Deploy, then check the service's `/api/health` path and try one fictional ticket at its `onrender.com` URL.
+
+Render's Free services [spin down after 15 idle minutes and have an ephemeral filesystem](https://render.com/docs/free). The Chroma index will be rebuilt after a restart or spin-down. Cold starts and the first article search can take longer. The in-process request limit also resets on restart; it is a modest demo guard, not a substitute for authentication or provider-side quota limits. Keep real customer data out of this public learning demo.
 
 NexaDesk and all included tickets and policies are fictional.

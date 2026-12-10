@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: support-ticket-copilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m copilot.server
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: COPILOT_MAX_REQUESTS_PER_HOUR
+        value: "30"

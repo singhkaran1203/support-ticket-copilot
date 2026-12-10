@@ -27,7 +27,7 @@ class SemanticSearch:
         self.collection = client.get_or_create_collection(name=f"nexadesk-{model_key}")
         missing = [article for article in articles if article.id not in set(self.collection.get(ids=[a.id for a in articles])["ids"])]
         if missing:
-            vectors = [gemini.embed_document(article.text) for article in missing]
+            vectors = gemini.embed_documents([article.text for article in missing])
             self.collection.upsert(
                 ids=[article.id for article in missing],
                 embeddings=vectors,

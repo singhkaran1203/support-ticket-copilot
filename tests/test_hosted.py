@@ -24,8 +24,13 @@ class FakeModels:
 
     def embed_content(self, **options):
         self.embed_calls.append(options)
-        vector = [1.0, 0.0] if "password" in options["contents"].lower() else [0.0, 1.0]
-        return SimpleNamespace(embeddings=[SimpleNamespace(values=vector)])
+        contents = options["contents"]
+        texts = contents if isinstance(contents, list) else [contents]
+        vectors = [
+            SimpleNamespace(values=[1.0, 0.0] if "password" in item.lower() else [0.0, 1.0])
+            for item in texts
+        ]
+        return SimpleNamespace(embeddings=vectors)
 
 
 class HostedTests(unittest.TestCase):
@@ -80,7 +85,7 @@ class HostedTests(unittest.TestCase):
         with patch.object(client, "_get_client", return_value=SimpleNamespace(models=models)):
             result = client.chat("Classify", "My payment failed", json_schema={"type": "OBJECT"})
             client.chat("Draft", "Customer ticket")
-            document = client.embed_document("password reset")
+            documents = client.embed_documents(["password reset", "billing card"])
             query = client.embed_query("password reset")
         self.assertIn("Billing", result)
         self.assertEqual(models.chat_calls[0]["config"].response_mime_type, "application/json")
@@ -89,7 +94,8 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(models.embed_calls[0]["model"], client.embed_model)
         self.assertEqual(models.embed_calls[0]["config"].task_type, "RETRIEVAL_DOCUMENT")
         self.assertEqual(models.embed_calls[1]["config"].task_type, "RETRIEVAL_QUERY")
-        self.assertEqual(document, query)
+        self.assertEqual(len(models.embed_calls[0]["contents"]), 2)
+        self.assertEqual(documents[0], query)
 
     def test_hosted_workflow_uses_mcp_articles(self):
         service = CopilotService()
@@ -149,10 +155,10 @@ class HostedTests(unittest.TestCase):
         with patch.object(client, "_get_client", return_value=SimpleNamespace(models=models)):
             with tempfile.TemporaryDirectory() as directory:
                 search = SemanticSearch(articles, client, Path(directory))
-                self.assertEqual(len(models.embed_calls), 2)
+                self.assertEqual(len(models.embed_calls), 1)
                 self.assertEqual(search.search("password reset", limit=1)[0]["article"].id, "KB-101")
                 SemanticSearch(articles, client, Path(directory))
-                self.assertEqual(len(models.embed_calls), 3)  # Only the query was added.
+                self.assertEqual(len(models.embed_calls), 2)  # Only the query was added.
 
 
 if __name__ == "__main__":

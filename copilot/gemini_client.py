@@ -81,8 +81,22 @@ class GeminiClient:
             raise GeminiServiceError("Gemini did not return an embedding vector.")
         return list(result.embeddings[0].values)
 
-    def embed_document(self, text: str) -> List[float]:
-        return self._embed(text, "RETRIEVAL_DOCUMENT")
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        """Embed a set of knowledge articles in one API request."""
+        if not texts:
+            return []
+        client = self._get_client()
+        from google.genai import types
+        config = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
+        result = self._request(lambda: client.models.embed_content(
+            model=self.embed_model,
+            contents=texts,
+            config=config,
+        ))
+        embeddings = result.embeddings or []
+        if len(embeddings) != len(texts) or any(not item.values for item in embeddings):
+            raise GeminiServiceError("Gemini did not return an embedding for every article.")
+        return [list(item.values) for item in embeddings]
 
     def embed_query(self, text: str) -> List[float]:
         return self._embed(text, "RETRIEVAL_QUERY")
